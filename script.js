@@ -414,6 +414,43 @@ document.addEventListener('DOMContentLoaded', () => {
     // 2. Data Stores
     const projectsData = {
 
+    schemy: {
+        title: "Schemy",
+        subtitle: "Bilingual AI Scholarship Assistant",
+        category: "AI / EdTech / Evidence-Grounded RAG",
+        description:
+            "Schemy is a bilingual (English and Hindi) AI-powered scholarship assistant that helps users explore scholarship information and review eligibility evidence. Its document pipeline extracts page-aware text from official guideline PDFs, with optional English/Hindi OCR for scanned pages. Retrieval combines Unicode-aware BM25 with multilingual-e5-small embeddings in PostgreSQL/pgvector, fuses ranked candidates using Reciprocal Rank Fusion, and reranks them with BAAI/bge-reranker-v2-m3. Retrieved passages retain source and page provenance. A deterministic rule engine evaluates eligibility separately from LLM-assisted information extraction, while uncertain or unreviewed rules must remain inconclusive. The PDF review workflow uses Google OAuth, short-lived sessions, exact quotation/page verification, and bounded document processing.",
+        tags: [
+            "Bilingual AI",
+            "Retrieval-Augmented Generation",
+            "Hybrid BM25 + Vector Search",
+            "PostgreSQL / pgvector",
+            "Reciprocal Rank Fusion",
+            "Cross-Encoder Reranking",
+            "PDF Extraction + OCR",
+            "Deterministic Eligibility"
+        ],
+        tech: [
+            "React",
+            "TypeScript",
+            "Vite",
+            "Python",
+            "FastAPI",
+            "PostgreSQL",
+            "pgvector",
+            "BM25",
+            "multilingual-e5-small",
+            "BAAI/bge-reranker-v2-m3",
+            "PyMuPDF",
+            "Tesseract OCR (English + Hindi)",
+            "Google OAuth",
+            "Docker"
+        ],
+        codeLink: "https://github.com/Sheetal-cell/Schemy",
+        link: "https://github.com/Sheetal-cell/Schemy",
+        simulator: "schemy"
+    },
+
     documed: {
     title: "Medical QA RAG System",
     category: "AI / Medical RAG",
