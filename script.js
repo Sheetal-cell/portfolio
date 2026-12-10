@@ -37,6 +37,9 @@ const USER_CONFIG = {
             codeLink: "https://github.com/Sheetal-cell/SIH25156", // Replace with original VyomDarpan repository link
             demoLink: "https://vyomdarpan.vercel.app/"
         },
+        schemy: {
+            codeLink: "https://github.com/Sheetal-cell/Schemy"
+        },
         sakshya: {
             codeLink: "https://github.com/Sheetal-cell/SAKSHYA-frontend", // Replace with original SAKSHYA repository link
             demoLink: "https://sakshya-frontend.vercel.app/"
@@ -291,6 +294,7 @@ document.addEventListener('DOMContentLoaded', () => {
     function initConnectedHighlighting() {
         const skillProjectMap = {
     python: [
+        "schemy",
         "documed",
         "sakshya",
         "ekasruti",
@@ -333,6 +337,7 @@ document.addEventListener('DOMContentLoaded', () => {
     ],
 
     nlp: [
+        "schemy",
         "documed",
         "sakshya",
         "ekasruti",
@@ -346,6 +351,7 @@ document.addEventListener('DOMContentLoaded', () => {
     ],
 
     webdev: [
+        "schemy",
         "trailsync",
         "instantbi",
         "sakshya",
@@ -946,7 +952,50 @@ document.addEventListener('DOMContentLoaded', () => {
     function renderSimulator(simType) {
         dSimulator.innerHTML = '';
 
-        if (simType === 'sakshya') {
+        if (simType === 'schemy') {
+            dSimulator.innerHTML = `
+                <div style="display:flex; flex-direction:column; gap:12px;">
+                    <div style="display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid var(--border-color); padding-bottom:9px;">
+                        <strong>Schemy · Scholarship workflow</strong>
+                        <span style="font-size:0.68rem; color:#10b981; font-weight:700;">ILLUSTRATIVE FLOW</span>
+                    </div>
+                    <label for="schemy-scheme-select" style="font-size:0.78rem;">Choose a sample scholarship document</label>
+                    <select id="schemy-scheme-select" style="background:rgba(0,0,0,0.35); color:inherit; border:1px solid var(--border-color); border-radius:7px; padding:9px;">
+                        <option value="CSSS">Central Sector Scheme of Scholarships (CSSS)</option>
+                        <option value="PMS-SC">Post-Matric Scholarship (SC)</option>
+                    </select>
+                    <button id="schemy-run-btn" class="btn btn-secondary" style="justify-content:center; padding:9px 12px;">
+                        <i data-lucide="play" style="width:14px;height:14px;"></i> Simulate evidence workflow
+                    </button>
+                    <div id="schemy-sim-output" aria-live="polite" style="background:rgba(0,0,0,0.5); border:1px solid var(--border-color); border-radius:8px; padding:12px; font-size:0.76rem; line-height:1.6;">
+                        Select a sample document and run the walkthrough to see how extraction, hybrid retrieval, evidence review and deterministic rule evaluation fit together.
+                    </div>
+                    <p style="font-size:0.68rem; color:var(--text-muted, #9ca3af); margin:0;">This is a front-end walkthrough of the documented architecture, not a live eligibility check or a connection to the Schemy backend.</p>
+                </div>
+            `;
+
+            const runBtn = document.getElementById('schemy-run-btn');
+            const schemeSelect = document.getElementById('schemy-scheme-select');
+            const output = document.getElementById('schemy-sim-output');
+            if (runBtn && schemeSelect && output) {
+                runBtn.addEventListener('click', () => {
+                    const scheme = schemeSelect.value;
+                    const source = scheme === 'CSSS' ? 'CSSS official guideline PDF' : 'PMS-SC official guideline PDF';
+                    output.innerHTML = `
+                        <div style="color:#10b981;font-weight:700;">WORKFLOW TRACE · ${scheme}</div>
+                        <div style="margin-top:8px;">[1] <strong>Document ingestion</strong><br>Extract page-aware text from ${source}; OCR can process scanned English/Hindi pages.</div>
+                        <div style="margin-top:8px;">[2] <strong>Hybrid retrieval</strong><br>Unicode-aware BM25 + multilingual-e5-small vector search in pgvector.</div>
+                        <div style="margin-top:8px;">[3] <strong>Rank fusion & reranking</strong><br>Reciprocal Rank Fusion combines candidate lists; the cross-encoder reranks evidence.</div>
+                        <div style="margin-top:8px;">[4] <strong>Evidence review</strong><br>Show retrieved passages with source identifiers and page references for manual verification.</div>
+                        <div style="margin-top:8px;">[5] <strong>Deterministic eligibility</strong><br>Apply reviewed rule conditions independently of LLM extraction. Missing or unverified rules must produce an uncertain result, not a confident verdict.</div>
+                        <div style="margin-top:10px;padding:9px;border-left:3px solid #10b981;background:rgba(16,185,129,0.08);">
+                            <strong>Design principle:</strong> language models assist with extracting and explaining information; the rule engine owns eligibility decisions.
+                        </div>
+                    `;
+                });
+            }
+            lucide.createIcons();
+        } else if (simType === 'sakshya') {
             dSimulator.innerHTML = `
                 <div style="display:flex; flex-direction:column; gap:10px;">
                     <div style="border-bottom:1px solid var(--border-color); padding-bottom:8px; display:flex; justify-content:space-between; align-items:center;">
